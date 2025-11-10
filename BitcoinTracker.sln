@@ -1,0 +1,41 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{1273159A-D785-405A-B488-9CFDEBAFDD96}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BitcoinTracker.API", "src\BitcoinTracker.API\BitcoinTracker.API.csproj", "{AEDDC315-ABD9-4617-923F-F2A4384A2060}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BitcoinTracker.Web", "src\BitcoinTracker.Web\BitcoinTracker.Web.csproj", "{F10AE405-9061-4692-B16C-F8AA53E09D4E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BitcoinTracker.Shared", "src\BitcoinTracker.Shared\BitcoinTracker.Shared.csproj", "{3395D25A-4203-4154-9D5F-C2428CEB6158}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AEDDC315-ABD9-4617-923F-F2A4384A2060}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AEDDC315-ABD9-4617-923F-F2A4384A2060}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AEDDC315-ABD9-4617-923F-F2A4384A2060}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AEDDC315-ABD9-4617-923F-F2A4384A2060}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F10AE405-9061-4692-B16C-F8AA53E09D4E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F10AE405-9061-4692-B16C-F8AA53E09D4E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F10AE405-9061-4692-B16C-F8AA53E09D4E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F10AE405-9061-4692-B16C-F8AA53E09D4E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3395D25A-4203-4154-9D5F-C2428CEB6158}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3395D25A-4203-4154-9D5F-C2428CEB6158}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3395D25A-4203-4154-9D5F-C2428CEB6158}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3395D25A-4203-4154-9D5F-C2428CEB6158}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{AEDDC315-ABD9-4617-923F-F2A4384A2060} = {1273159A-D785-405A-B488-9CFDEBAFDD96}
+		{F10AE405-9061-4692-B16C-F8AA53E09D4E} = {1273159A-D785-405A-B488-9CFDEBAFDD96}
+		{3395D25A-4203-4154-9D5F-C2428CEB6158} = {1273159A-D785-405A-B488-9CFDEBAFDD96}
+	EndGlobalSection
+EndGlobal

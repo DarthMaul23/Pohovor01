@@ -1,0 +1,778 @@
+/* Bitcoin Tracker - Dark Hacker Crypto Theme */
+
+:root {
+    --crypto-black: #000000;
+    --crypto-darker: #0a0a0a;
+    --crypto-dark: #111111;
+    --crypto-card: #0d0d0d;
+    --crypto-sidebar: #050505;
+    --crypto-border: #1a1a1a;
+    --crypto-accent: #ff9500; /* Bitcoin neon orange */
+    --crypto-blue: #00d4ff; /* Cyber blue */
+    --crypto-green: #00ff41; /* Matrix green */
+    --crypto-red: #ff0055;
+    --crypto-text: #e0e0e0;
+    --crypto-text-muted: #707070;
+    --crypto-purple: #b026ff;
+    --glow-orange: 0 0 10px rgba(255, 149, 0, 0.5);
+    --glow-green: 0 0 10px rgba(0, 255, 65, 0.5);
+    --glow-blue: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+body {
+    background: var(--crypto-black) !important;
+    color: var(--crypto-text);
+    font-family: 'Courier New', 'Consolas', monospace;
+    min-height: 100vh;
+}
+
+.page {
+    background: transparent !important;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+main {
+    background: transparent !important;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 100vh;
+    margin-left: 250px;
+}
+
+.content {
+    background: transparent !important;
+}
+
+/* Sidebar - Ultra Dark Hacker Theme - Fixed Position */
+.sidebar {
+    background: var(--crypto-sidebar) !important;
+    border-right: 2px solid var(--crypto-accent);
+    box-shadow: 4px 0 20px rgba(255, 149, 0, 0.3);
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 250px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1000;
+}
+
+.crypto-brand {
+    color: var(--crypto-accent) !important;
+    font-weight: bold;
+    text-shadow: var(--glow-orange);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 2px;
+}
+
+.brand-icon {
+    font-size: 1.5rem;
+    display: inline-block;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+.nav-icon {
+    margin-right: 8px;
+    font-size: 1.2rem;
+}
+
+.sidebar .nav-item a {
+    color: var(--crypto-text-muted);
+    border-radius: 4px;
+    margin: 4px 8px;
+    padding: 12px 16px;
+    transition: all 0.3s;
+    font-weight: 600;
+    border-left: 3px solid transparent;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.sidebar .nav-item a:hover {
+    background: rgba(255, 149, 0, 0.1);
+    color: var(--crypto-accent);
+    border-left-color: var(--crypto-accent);
+    box-shadow: var(--glow-orange);
+    transform: translateX(4px);
+}
+
+.sidebar .nav-item a.active {
+    background: rgba(255, 149, 0, 0.15);
+    color: var(--crypto-accent);
+    border-left-color: var(--crypto-accent);
+    box-shadow: var(--glow-orange);
+}
+
+.nav-divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--crypto-accent), transparent);
+    margin: 20px 12px;
+    box-shadow: var(--glow-orange);
+}
+
+/* Sidebar Language Switch */
+.sidebar-language-switch {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    justify-content: center;
+}
+
+.sidebar-language-switch .lang-btn {
+    flex: 1;
+    background: var(--crypto-card);
+    border: 1px solid var(--crypto-border);
+    color: var(--crypto-text-muted);
+    padding: 10px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 600;
+    font-size: 0.9rem;
+    font-family: 'Courier New', monospace;
+}
+
+.sidebar-language-switch .lang-btn:hover {
+    background: rgba(255, 149, 0, 0.1);
+    border-color: var(--crypto-accent);
+    color: var(--crypto-accent);
+    box-shadow: var(--glow-orange);
+}
+
+.sidebar-language-switch .lang-btn.active {
+    background: var(--crypto-accent);
+    border-color: var(--crypto-accent);
+    color: var(--crypto-black);
+    box-shadow: var(--glow-orange);
+    font-weight: bold;
+}
+
+/* Cards - Hacker Style */
+.card {
+    background: var(--crypto-card) !important;
+    border: 1px solid var(--crypto-accent) !important;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(255, 149, 0, 0.2);
+    transition: all 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--glow-orange);
+    border-color: var(--crypto-accent);
+}
+
+.card-header {
+    background: rgba(255, 149, 0, 0.05) !important;
+    border-bottom: 1px solid var(--crypto-accent) !important;
+    border-radius: 8px 8px 0 0 !important;
+    color: var(--crypto-accent) !important;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.card-body {
+    color: var(--crypto-text) !important;
+    background: transparent !important;
+}
+
+/* Jumbotron / Hero - Hacker Style */
+.jumbotron {
+    background: var(--crypto-card) !important;
+    border: 2px solid var(--crypto-accent);
+    border-radius: 8px;
+    box-shadow: var(--glow-orange);
+    position: relative;
+    overflow: hidden;
+}
+
+.jumbotron::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 149, 0, 0.1), transparent);
+    animation: scan 3s infinite;
+}
+
+@keyframes scan {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* Buttons - Hacker Style with Glow */
+.btn-primary {
+    background: var(--crypto-accent);
+    border: 1px solid var(--crypto-accent);
+    border-radius: 4px;
+    padding: 10px 24px;
+    font-weight: bold;
+    transition: all 0.3s;
+    box-shadow: var(--glow-orange);
+    color: var(--crypto-black) !important;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 149, 0, 0.8);
+    background: #ffaa00;
+}
+
+.btn-success {
+    background: var(--crypto-green);
+    border: 1px solid var(--crypto-green);
+    border-radius: 4px;
+    font-weight: bold;
+    box-shadow: var(--glow-green);
+    color: var(--crypto-black) !important;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+}
+
+.btn-danger {
+    background: var(--crypto-red);
+    border: 1px solid var(--crypto-red);
+    border-radius: 4px;
+    font-weight: bold;
+    color: white !important;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.8);
+}
+
+.btn-secondary {
+    background: var(--crypto-card);
+    border: 1px solid var(--crypto-border);
+    color: var(--crypto-text) !important;
+    font-family: 'Courier New', monospace;
+}
+
+.btn-secondary:hover {
+    background: var(--crypto-dark);
+    border-color: var(--crypto-accent);
+}
+
+.btn-light {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--crypto-border);
+    color: var(--crypto-text) !important;
+    backdrop-filter: blur(10px);
+}
+
+.btn-light:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--crypto-accent);
+}
+
+/* Price Cards - Ultra Hacker Cyber Style */
+.price-card {
+    background: var(--crypto-card);
+    border: 2px solid var(--crypto-border);
+    border-radius: 4px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    font-family: 'Courier New', monospace;
+}
+
+.price-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+}
+
+.price-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    padding: 2px;
+    background: linear-gradient(135deg, transparent, transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.price-card:hover::after {
+    opacity: 1;
+}
+
+.price-card-btc-eur {
+    border-color: var(--crypto-accent);
+}
+
+.price-card-btc-eur::before {
+    background: var(--crypto-accent);
+    box-shadow: var(--glow-orange);
+}
+
+.price-card-btc-eur:hover {
+    box-shadow: var(--glow-orange);
+    transform: translateY(-2px);
+}
+
+.price-card-eur-czk {
+    border-color: var(--crypto-blue);
+}
+
+.price-card-eur-czk::before {
+    background: var(--crypto-blue);
+    box-shadow: var(--glow-blue);
+}
+
+.price-card-eur-czk:hover {
+    box-shadow: var(--glow-blue);
+    transform: translateY(-2px);
+}
+
+.price-card-btc-czk {
+    border-color: var(--crypto-green);
+}
+
+.price-card-btc-czk::before {
+    background: var(--crypto-green);
+    box-shadow: var(--glow-green);
+}
+
+.price-card-btc-czk:hover {
+    box-shadow: var(--glow-green);
+    transform: translateY(-2px);
+}
+
+/* Table - Hacker Matrix Style */
+.table {
+    color: var(--crypto-text) !important;
+    border-color: var(--crypto-border) !important;
+    background: transparent !important;
+    font-family: 'Courier New', monospace;
+}
+
+.table thead th {
+    background: var(--crypto-card) !important;
+    border: 2px solid var(--crypto-accent) !important;
+    border-left: none !important;
+    border-right: none !important;
+    color: var(--crypto-accent) !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-shadow: var(--glow-orange);
+    padding: 16px 12px;
+}
+
+.table tbody tr {
+    border-color: var(--crypto-border) !important;
+    background: transparent !important;
+    transition: all 0.3s;
+    border-bottom: 1px solid var(--crypto-border) !important;
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 149, 0, 0.08) !important;
+    box-shadow: inset 4px 0 0 var(--crypto-accent);
+    transform: translateX(2px);
+}
+
+.table tbody td {
+    border-color: var(--crypto-border) !important;
+    background: transparent !important;
+    color: var(--crypto-text) !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+    background: rgba(255, 255, 255, 0.02) !important;
+}
+
+.table-responsive {
+    background: transparent !important;
+}
+
+.table-hover tbody tr:hover {
+    background: rgba(247, 147, 26, 0.05) !important;
+    color: var(--crypto-text) !important;
+}
+
+.table tbody td input[type="text"],
+.table tbody td .form-control,
+.table tbody td .form-control-sm {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid var(--crypto-border) !important;
+    color: var(--crypto-text) !important;
+    font-size: 0.875rem;
+}
+
+.table tbody td input[type="text"]:focus,
+.table tbody td .form-control:focus,
+.table tbody td .form-control-sm:focus {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: var(--crypto-accent) !important;
+    color: var(--crypto-text) !important;
+    box-shadow: 0 0 0 2px rgba(247, 147, 26, 0.1) !important;
+}
+
+.table tbody td input[type="text"]::placeholder,
+.table tbody td .form-control::placeholder,
+.table tbody td .form-control-sm::placeholder {
+    color: var(--crypto-text-muted) !important;
+}
+
+.table tbody td input[type="checkbox"] {
+    cursor: pointer;
+}
+
+/* Forms - Cyber Input Style */
+.form-control {
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid var(--crypto-border);
+    color: var(--crypto-text);
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-family: 'Courier New', monospace;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--crypto-accent);
+    color: var(--crypto-text);
+    box-shadow: var(--glow-orange);
+    outline: none;
+}
+
+.form-control::placeholder {
+    color: var(--crypto-text-muted);
+    font-style: italic;
+}
+
+.form-label {
+    color: var(--crypto-accent);
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.form-text {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+}
+
+/* Alerts - Cyber Neon Style */
+.alert {
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.5px;
+    border-width: 2px;
+}
+
+.alert-info {
+    background: rgba(0, 212, 255, 0.1);
+    border: 2px solid var(--crypto-blue);
+    color: var(--crypto-blue);
+    box-shadow: var(--glow-blue);
+}
+
+.alert-success {
+    background: rgba(0, 255, 65, 0.1);
+    border: 2px solid var(--crypto-green);
+    color: var(--crypto-green);
+    box-shadow: var(--glow-green);
+}
+
+.alert-danger {
+    background: rgba(255, 0, 85, 0.1);
+    border: 2px solid var(--crypto-red);
+    color: #ff6b95;
+    box-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+}
+
+/* Language Switch */
+.language-switch {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--crypto-card);
+    border: 1px solid var(--crypto-border);
+    border-radius: 24px;
+    padding: 4px;
+    display: flex;
+    gap: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.language-switch button {
+    background: transparent;
+    border: none;
+    color: var(--crypto-text-muted);
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+.language-switch button:hover {
+    color: var(--crypto-text);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.language-switch button.active {
+    background: linear-gradient(135deg, var(--crypto-accent), #ff8c00);
+    color: white;
+}
+
+/* Spinner */
+.spinner-border {
+    border-color: var(--crypto-accent);
+    border-right-color: transparent;
+}
+
+/* Text colors */
+.text-muted {
+    color: var(--crypto-text-muted) !important;
+}
+
+/* Top bar - Cyber Hacker Style */
+.top-row {
+    background: var(--crypto-sidebar) !important;
+    border-bottom: 2px solid var(--crypto-accent) !important;
+    box-shadow: 0 2px 10px rgba(255, 149, 0, 0.3) !important;
+    font-family: 'Courier New', monospace;
+}
+
+.top-row a {
+    color: var(--crypto-text) !important;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    padding: 8px 16px;
+    border-radius: 4px;
+}
+
+.top-row a:hover {
+    color: var(--crypto-accent) !important;
+    background: rgba(255, 149, 0, 0.1);
+    box-shadow: var(--glow-orange);
+}
+
+.about-icon {
+    display: inline-block;
+    transition: transform 0.3s;
+}
+
+.top-row a:hover .about-icon {
+    transform: rotate(180deg);
+}
+
+/* Navbar dark theme */
+.navbar-dark {
+    background: var(--crypto-sidebar) !important;
+    border-bottom: 2px solid var(--crypto-accent);
+}
+
+.navbar {
+    background: var(--crypto-sidebar) !important;
+}
+
+/* Chart container */
+#bitcoinChart {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 8px;
+}
+
+/* Modal - Cyber Hacker Style */
+.modal-content {
+    background: var(--crypto-card) !important;
+    border: 2px solid var(--crypto-accent);
+    border-radius: 4px;
+    color: var(--crypto-text);
+    box-shadow: 0 8px 32px rgba(255, 149, 0, 0.4);
+    font-family: 'Courier New', monospace;
+}
+
+.modal-header {
+    background: var(--crypto-sidebar);
+    border-bottom: 2px solid var(--crypto-accent);
+    color: var(--crypto-text);
+    text-shadow: var(--glow-orange);
+}
+
+.modal-title {
+    color: var(--crypto-accent) !important;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.modal-body {
+    background: var(--crypto-card);
+    color: var(--crypto-text);
+}
+
+.modal-footer {
+    background: var(--crypto-sidebar);
+    border-top: 2px solid var(--crypto-accent);
+}
+
+.modal-backdrop {
+    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.85) !important;
+}
+
+.btn-close-white {
+    filter: invert(1) brightness(1.5);
+    transition: all 0.3s;
+}
+
+.btn-close-white:hover {
+    transform: rotate(90deg);
+    filter: invert(1) brightness(2) drop-shadow(0 0 5px var(--crypto-accent));
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--crypto-darker);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--crypto-border);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--crypto-accent);
+}
+
+/* Blazor Error UI - Dark Theme */
+.blazor-error-ui {
+    background: var(--crypto-card) !important;
+    color: var(--crypto-text) !important;
+    border-top: 2px solid var(--crypto-red) !important;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.5) !important;
+}
+
+.blazor-error-ui .dismiss {
+    color: var(--crypto-text) !important;
+    background: var(--crypto-accent) !important;
+    border: none !important;
+}
+
+.blazor-error-ui .dismiss:hover {
+    background: #ff8c00 !important;
+}
+
+.blazor-error-boundary {
+    background: linear-gradient(135deg, var(--crypto-red) 0%, #dc2626 100%) !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    color: white !important;
+    border-radius: 8px;
+    padding: 1rem 1rem 1rem 3.7rem;
+}
+
+#blazor-error-ui {
+    background: var(--crypto-card) !important;
+    color: var(--crypto-text) !important;
+    border-top: 2px solid var(--crypto-red) !important;
+}
+
+/* Headings - Hacker Terminal Style */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+    font-weight: bold;
+    color: var(--crypto-accent);
+    text-shadow: var(--glow-orange);
+}
+
+h1 {
+    font-size: 2.5rem;
+    border-bottom: 3px solid var(--crypto-accent);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+    display: inline-block;
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--crypto-text);
+    position: relative;
+}
+
+h2::before {
+    content: '> ';
+    color: var(--crypto-accent);
+    margin-right: 8px;
+}
+
+h3 {
+    font-size: 1.5rem;
+    color: var(--crypto-green);
+}
+
+/* Loading Spinner - Cyber Style */
+.spinner-border {
+    border-width: 3px;
+}
+
+.spinner-border-sm {
+    border-width: 2px;
+}
+
+/* Links - Hacker Style */
+a {
+    color: var(--crypto-accent);
+    transition: all 0.3s;
+}
+
+a:hover {
+    color: #ffaa00;
+    text-shadow: var(--glow-orange);
+    text-decoration: none;
+}
+
+/* HR - Divider Cyber Style */
+hr {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--crypto-accent), transparent);
+    box-shadow: var(--glow-orange);
+    margin: 32px 0;
+}

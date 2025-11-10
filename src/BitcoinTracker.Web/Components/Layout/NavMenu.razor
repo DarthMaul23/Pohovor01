@@ -1,0 +1,87 @@
+@rendermode InteractiveServer
+@using BitcoinTracker.Web.Services
+@inject LocalizationService Localization
+@inject IJSRuntime JSRuntime
+@implements IDisposable
+
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand crypto-brand" href="">
+            <span class="brand-icon">₿</span> @Localization["home.title"]
+        </a>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="nav flex-column">
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <span class="nav-icon">▪</span> @Localization["home.title"]
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="livedata">
+                <span class="nav-icon">▶</span> @Localization["home.liveData"]
+            </NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="saveddata">
+                <span class="nav-icon">■</span> @Localization["home.savedData"]
+            </NavLink>
+        </div>
+
+        <div class="nav-divider"></div>
+
+        <!-- Language Switch in Sidebar -->
+        <div class="nav-item px-3">
+            <div class="sidebar-language-switch">
+                <button class="lang-btn @(Localization.CurrentLanguage == "cs" ? "active" : "")" @onclick="@(() => SwitchLanguage("cs"))">
+                    CZ
+                </button>
+                <button class="lang-btn @(Localization.CurrentLanguage == "en" ? "active" : "")" @onclick="@(() => SwitchLanguage("en"))">
+                    EN
+                </button>
+            </div>
+        </div>
+    </nav>
+</div>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        Localization.OnLanguageChanged += StateHasChanged;
+
+        // Load language from localStorage
+        try
+        {
+            var savedLang = await JSRuntime.InvokeAsync<string>("localStorage.getItem", "language");
+            if (!string.IsNullOrEmpty(savedLang))
+            {
+                Localization.SetLanguage(savedLang);
+            }
+        }
+        catch { }
+    }
+
+    private async Task SwitchLanguage(string lang)
+    {
+        Localization.SetLanguage(lang);
+
+        // Save to localStorage
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("localStorage.setItem", "language", lang);
+        }
+        catch { }
+    }
+
+    public void Dispose()
+    {
+        Localization.OnLanguageChanged -= StateHasChanged;
+    }
+}
+

@@ -1,0 +1,223 @@
+@page "/livedata"
+@rendermode InteractiveServer
+@using BitcoinTracker.Shared.DTOs
+@using BitcoinTracker.Web.Services
+@inject BitcoinApiService ApiService
+@inject ILogger<LiveData> Logger
+@inject LocalizationService Localization
+@implements IDisposable
+
+<PageTitle>@Localization["liveData.title"]</PageTitle>
+
+<div class="container mt-4">
+    <h1 class="mb-4">@Localization["liveData.title"]</h1>
+
+    @if (isLoading)
+    {
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">@Localization["liveData.loading"]</span>
+            </div>
+            <p class="mt-2">@Localization["liveData.loading"]</p>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger" role="alert">
+            <strong>@Localization["liveData.error"]</strong>
+        </div>
+        <button class="btn btn-primary" @onclick="LoadLiveData">@Localization["liveData.tryAgain"]</button>
+    }
+    else if (liveData != null)
+    {
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="price-card price-card-btc-eur">
+                    <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.05em;">BTC / EUR</h6>
+                    <h2 class="mb-0" style="color: var(--crypto-accent); font-weight: 700;">@liveData.PriceBtcEur.ToString("N2") €</h2>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="price-card price-card-eur-czk">
+                    <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.05em;">EUR / CZK</h6>
+                    <h2 class="mb-0" style="color: var(--crypto-blue); font-weight: 700;">@liveData.ExchangeRateEurCzk.ToString("N4") Kč</h2>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="price-card price-card-btc-czk">
+                    <h6 class="text-muted text-uppercase mb-2" style="font-size: 0.75rem; letter-spacing: 0.05em;">BTC / CZK</h6>
+                    <h2 class="mb-0" style="color: var(--crypto-green); font-weight: 700;">@liveData.PriceBtcCzk.ToString("N0") Kč</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <p class="text-muted">
+                <small>@Localization["liveData.lastUpdate"]: @liveData.Timestamp.ToLocalTime().ToString("dd.MM.yyyy HH:mm:ss")</small>
+            </p>
+        </div>
+
+        <div class="mb-4">
+            <button class="btn btn-primary me-2" @onclick="LoadLiveData">
+                @Localization["btn.refreshData"]
+            </button>
+            <button class="btn btn-success" @onclick="ShowSaveDialog">
+                @Localization["btn.saveData"]
+            </button>
+        </div>
+
+        <!-- Save Modal -->
+        <div class="modal fade" id="saveModal" tabindex="-1" aria-labelledby="saveModalLabel" aria-hidden="true" data-bs-backdrop="static">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="saveModalLabel">@Localization["modal.save.title"]</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close" @onclick="CancelSave"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="noteInput" class="form-label">@Localization["modal.note.label"]</label>
+                            <textarea class="form-control" id="noteInput" rows="3" @bind="note" placeholder="@Localization["modal.note.placeholder"]" maxlength="500"></textarea>
+                            <div class="form-text text-muted">@Localization["modal.note.maxLength"]</div>
+                            @if (!string.IsNullOrEmpty(saveError))
+                            {
+                                <div class="alert alert-danger mt-2 mb-0">
+                                    @saveError
+                                </div>
+                            }
+                        </div>
+                        @if (!string.IsNullOrEmpty(successMessage))
+                        {
+                            <div class="alert alert-success mb-0">
+                                @successMessage
+                            </div>
+                        }
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" @onclick="CancelSave" disabled="@isSaving">
+                            @Localization["btn.cancel"]
+                        </button>
+                        <button type="button" class="btn btn-success" @onclick="SaveData" disabled="@isSaving">
+                            @if (isSaving)
+                            {
+                                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                            }
+                            @Localization["btn.save"]
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@inject IJSRuntime JSRuntime
+
+@code {
+    private LiveBitcoinDataDto? liveData;
+    private bool isLoading = false;
+    private bool isSaving = false;
+    private string note = string.Empty;
+    private string? errorMessage;
+    private string? saveError;
+    private string? successMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Localization.OnLanguageChanged += StateHasChanged;
+        await LoadLiveData();
+    }
+
+    private async Task LoadLiveData()
+    {
+        isLoading = true;
+        errorMessage = null;
+        successMessage = null;
+
+        try
+        {
+            liveData = await ApiService.GetLiveDataAsync();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Chyba při načítání živých dat");
+            errorMessage = Localization["liveData.error"];
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private async Task ShowSaveDialog()
+    {
+        note = string.Empty;
+        saveError = null;
+        successMessage = null;
+
+        // Show modal via Bootstrap JS
+        await JSRuntime.InvokeVoidAsync("showModal", "saveModal");
+    }
+
+    private async Task CancelSave()
+    {
+        note = string.Empty;
+        saveError = null;
+        successMessage = null;
+
+        // Close modal via Bootstrap JS
+        await JSRuntime.InvokeVoidAsync("hideModal", "saveModal");
+    }
+
+    private async Task SaveData()
+    {
+        saveError = null;
+        successMessage = null;
+
+        if (string.IsNullOrWhiteSpace(note))
+        {
+            saveError = Localization["modal.note.required"];
+            return;
+        }
+
+        isSaving = true;
+
+        try
+        {
+            var dto = new CreateBitcoinPriceDto { Note = note };
+            var result = await ApiService.SavePriceAsync(dto);
+
+            if (result != null)
+            {
+                successMessage = Localization["modal.success"];
+                note = string.Empty;
+
+                // Wait a bit to show success message
+                await Task.Delay(1500);
+
+                // Close modal
+                await JSRuntime.InvokeVoidAsync("hideModal", "saveModal");
+
+                successMessage = null;
+            }
+            else
+            {
+                saveError = Localization["modal.error.failed"];
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Chyba při ukládání dat");
+            saveError = Localization["modal.error.exception"] + ": " + ex.Message;
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+
+    public void Dispose()
+    {
+        Localization.OnLanguageChanged -= StateHasChanged;
+    }
+}

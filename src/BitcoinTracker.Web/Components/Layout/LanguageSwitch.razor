@@ -1,0 +1,49 @@
+@rendermode InteractiveServer
+@using BitcoinTracker.Web.Services
+@inject IJSRuntime JSRuntime
+@inject LocalizationService Localization
+@implements IDisposable
+
+<div class="language-switch">
+    <button class="@(Localization.CurrentLanguage == "cs" ? "active" : "")" @onclick="@(() => SwitchLanguage("cs"))">
+        CZ
+    </button>
+    <button class="@(Localization.CurrentLanguage == "en" ? "active" : "")" @onclick="@(() => SwitchLanguage("en"))">
+        EN
+    </button>
+</div>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        Localization.OnLanguageChanged += StateHasChanged;
+
+        // Load language from localStorage
+        try
+        {
+            var savedLang = await JSRuntime.InvokeAsync<string>("localStorage.getItem", "language");
+            if (!string.IsNullOrEmpty(savedLang))
+            {
+                Localization.SetLanguage(savedLang);
+            }
+        }
+        catch { }
+    }
+
+    private async Task SwitchLanguage(string lang)
+    {
+        Localization.SetLanguage(lang);
+
+        // Save to localStorage
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("localStorage.setItem", "language", lang);
+        }
+        catch { }
+    }
+
+    public void Dispose()
+    {
+        Localization.OnLanguageChanged -= StateHasChanged;
+    }
+}

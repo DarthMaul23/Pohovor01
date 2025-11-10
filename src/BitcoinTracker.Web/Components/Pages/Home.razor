@@ -1,0 +1,186 @@
+@page "/"
+@rendermode InteractiveServer
+@using BitcoinTracker.Shared.DTOs
+@using BitcoinTracker.Web.Services
+@inject BitcoinApiService ApiService
+@inject ILogger<Home> Logger
+@inject IJSRuntime JSRuntime
+@inject LocalizationService Localization
+@implements IDisposable
+
+<PageTitle>@Localization["home.title"]</PageTitle>
+
+<div class="container mt-4">
+    <div class="jumbotron bg-primary text-white p-5 rounded mb-4">
+        <h1 class="display-4">@Localization["home.title"]</h1>
+        <p class="lead">@Localization["home.subtitle"]</p>
+        <hr class="my-4 bg-white" />
+        <p>@Localization["home.description"]</p>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@Localization["home.liveData"]</h5>
+                    <p class="card-text">@Localization["home.liveData.desc"]</p>
+                    <a href="/livedata" class="btn btn-primary">@Localization["btn.view"]</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@Localization["home.savedData"]</h5>
+                    <p class="card-text">@Localization["home.savedData.desc"]</p>
+                    <a href="/saveddata" class="btn btn-primary">@Localization["btn.view"]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">@Localization["home.chart.title"]</h5>
+            <button class="btn btn-light btn-sm" @onclick="RefreshChart" disabled="@isLoadingChart">
+                @if (isLoadingChart)
+                {
+                    <span class="spinner-border spinner-border-sm me-1" role="status"></span>
+                }
+                @Localization["btn.refresh"]
+            </button>
+        </div>
+        <div class="card-body">
+            @if (isLoadingChart)
+            {
+                <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">@Localization["liveData.loading"]</span>
+                    </div>
+                    <p class="mt-2 text-muted">@Localization["liveData.loading"]</p>
+                </div>
+            }
+            else if (chartData.Count == 0)
+            {
+                <div class="alert alert-info">
+                    @Localization["home.chart.noData"] <a href="/livedata" class="alert-link">@Localization["home.chart.noData.link"]</a> @Localization["home.chart.noData.suffix"]
+                </div>
+            }
+            else
+            {
+                <div class="mb-3">
+                    <small class="text-muted">
+                        @Localization["home.chart.records"]: <strong>@chartData.Count</strong> |
+                        @Localization["home.chart.lastUpdate"]: <strong>@chartData.OrderByDescending(d => d.CreatedAt).FirstOrDefault()?.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</strong>
+                    </small>
+                </div>
+                <canvas id="bitcoinChart" width="400" height="100"></canvas>
+            }
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Technické informace</h5>
+        </div>
+        <div class="card-body">
+            <ul>
+                <li><strong>Backend:</strong> ASP.NET Core Web API</li>
+                <li><strong>Frontend:</strong> Blazor Server</li>
+                <li><strong>Databáze:</strong> Microsoft SQL Server</li>
+                <li><strong>ORM:</strong> Entity Framework Core (Code First)</li>
+                <li><strong>Logování:</strong> Serilog</li>
+                <li><strong>Externí API:</strong> CoinDesk (BTC/EUR), ČNB (EUR/CZK)</li>
+                <li><strong>Vizualizace:</strong> Chart.js</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<BitcoinPriceDto> chartData = new();
+    private bool isLoadingChart = false;
+
+    private bool chartRendered = false;
+    private bool dataLoaded = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadChartData();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (dataLoaded && !chartRendered && chartData.Count > 0)
+        {
+            await Task.Delay(100);
+            await RenderChart();
+            chartRendered = true;
+        }
+    }
+
+    private async Task LoadChartData()
+    {
+        isLoadingChart = true;
+        chartRendered = false;
+        dataLoaded = false;
+
+        try
+        {
+            chartData = await ApiService.GetSavedPricesAsync();
+
+            // Seřadit data podle času (nejstarší → nejnovější)
+            chartData = chartData.OrderBy(d => d.CreatedAt).ToList();
+
+            Logger.LogInformation("Načteno {Count} záznamů pro graf", chartData.Count);
+
+            dataLoaded = true;
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Chyba při načítání dat pro graf");
+        }
+        finally
+        {
+            isLoadingChart = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task RenderChart()
+    {
+        try
+        {
+            var labels = chartData.Select(d => d.CreatedAt.ToLocalTime().ToString("dd.MM HH:mm")).ToArray();
+            var prices = chartData.Select(d => (double)d.PriceBtcCzk).ToArray();
+
+            Logger.LogInformation("Vykreslování grafu s {Count} datovými body", chartData.Count);
+            await JSRuntime.InvokeVoidAsync("renderBitcoinChart", labels, prices);
+            Logger.LogInformation("Graf úspěšně vykreslen");
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Chyba při vykreslování grafu: {Message}", ex.Message);
+        }
+    }
+
+    private async Task RefreshChart()
+    {
+        await LoadChartData();
+        if (chartData.Count > 0)
+        {
+            await Task.Delay(100);
+            await RenderChart();
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        Localization.OnLanguageChanged += StateHasChanged;
+    }
+
+    public void Dispose()
+    {
+        Localization.OnLanguageChanged -= StateHasChanged;
+    }
+}
